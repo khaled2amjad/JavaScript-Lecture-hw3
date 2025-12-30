@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laptop Shop</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <a href="index.html">
+                <img src="./assest/360_F_329934476_iwKvjEtgZizCg5poyPmkJXdDpuGevqOT.jpg" alt="Laptop Shop Logo">
+            </a>
+        </div>
+        <button class="mobile-menu-toggle" aria-label="Toggle menu">☰</button>
+        <nav id="main-nav">
+            <a href="index.html#home" class="active">Home</a>
+            <div class="nav-dropdown">
+                <a href="#brands">Brands</a>
+                <div class="dropdown-menu">
+                    <a href="#" onclick="showPage('lenovo-e14-page')">Lenovo</a>
+                    <a href="#" onclick="showPage('asus-vivobook-page')">ASUS Vivobook</a>
+                    <a href="#" onclick="showPage('asus-zenbook-page')">ASUS Zenbook</a>
+                    <a href="#brands">All Brands</a>
+                </div>
+            </div>
+            <a href="#contact">Contact us</a>
+        </nav>
+        <div class="header-actions">
+            <div class="search-bar">
+                <span class="search-icon">🔍</span>
+                <input type="search" placeholder="Search laptops..." id="search-input">
+            </div>
+            <a href="#cart" class="header-icon" aria-label="Shopping cart">
+                🛒
+                <span class="cart-badge">0</span>
+            </a>
+            <button class="header-icon theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+                🌙
+            </button>
+            <a href="#account" class="header-icon" aria-label="Account">👤</a>
+        </div>
+    </header>
+
+    <!-- Home Page Section -->
+    <section class="page-section active" id="home-page">
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <h1 class="hero-title">Find Your Next Laptop</h1>
+                <p class="hero-subtitle">Explore top brands and the latest models picked just for you.</p>
+            </div>
+
+            <div class="carousel" aria-label="Featured laptops carousel">
+                <div class="carousel-track">
+                    <div class="carousel-slide">
+                        <a href="https://compujordan.com/pc-and-laptops/laptops/business-laptops/lenovo-thinkpad-edge-e14-gen-7-intel-core-ultra-7-255h-16gb-ddr5-1tb-ssd-intel-arc-140t-14-wuxga-business-laptop?sort=p.price&amp;order=DESC" target="_blank" rel="noopener noreferrer">
+                            <img src="./assest/s-l1600 (6)-1200x1200.webp" alt="Featured laptop 1 - Lenovo ThinkPad Edge E14 Gen 7">
+                        </a>
+                    </div>
+                <div class="carousel-slide">
+                    <a href="https://compujordan.com/pc-and-laptops/laptops/business-laptops/asus-vivobook-14-flip-tp3407-intel-core-ultra-7-16gb-ram-512gb-ssd-14-oled-touchscreen-with-stylus-support-laptop?sort=p.price&amp;order=DESC" target="_blank" rel="noopener noreferrer">
+                        <img src="./assest/TP3407SA-QL039W-1200x1200.webp" alt="Featured laptop 2 - ASUS Vivobook 14 Flip (TP3407)">
+                    </a>
+                </div>
+                <div class="carousel-slide">
+                    <a href="https://compujordan.com/pc-and-laptops/laptops/business-laptops/asus-zenbook-s-13-oled-ux5304ma-laptop?sort=p.price&amp;order=DESC" target="_blank" rel="noopener noreferrer">
+                        <img src="./assest/UX5304MA-NQ040W-1200x1200.webp" alt="Featured laptop 3 - ASUS Zenbook S 13 OLED UX5304MA">
+                    </a>
+                </div>
+            </div>
+
+            <div class="carousel-controls">
+                <button class="carousel-button" id="prevSlide" aria-label="Previous slide">&#10094;</button>
+                <button class="carousel-button" id="nextSlide" aria-label="Next slide">&#10095;</button>
+            </div>
+        </div>
+
+        <div class="carousel-indicators">
+            <span class="carousel-indicator active" data-index="0"></span>
+            <span class="carousel-indicator" data-index="1"></span>
+            <span class="carousel-indicator" data-index="2"></span>
+        </div>
+    </section>
+
+    <main class="main-content">
+        <section class="laptop-list">
+            <article class="laptop-card">
+                <img src="./assest/s-l1600 (6)-1200x1200.webp" alt="Lenovo ThinkPad Edge E14 Gen 7 business laptop">
+                <div class="laptop-info">
+                    <h2>Lenovo ThinkPad Edge E14 Gen 7</h2>
+                    <p>
+                        A powerful business-class laptop designed for professionals who need strong performance,
+                        durability, and security in a portable 14-inch form factor.
+                    </p>
+                    <ul>
+                        <li>Intel® Core™ Ultra 7 255H processor for fast, responsive multitasking.</li>
+                        <li>16GB DDR5-5600 memory and 1TB PCIe NVMe SSD for smooth workflows and quick load times.</li>
+                        <li>Intel® Arc™ 140T graphics with AI acceleration for enhanced visuals and content creation.</li>
+                        <li>14.0&quot; IPS WUXGA (1920×1200) anti-glare display with 300 nits brightness.</li>
+                        <li>ThinkPad durability with advanced security features like TPM 2.0 and fingerprint reader.</li>
+                    </ul>
+                    <button class="buy-button" onclick="showPage('lenovo-e14-page')">Buy Now</button>
+                </div>
+            </article>
+
+            <article class="laptop-card">
+                <img src="./assest/TP3407SA-QL039W-1200x1200.webp" alt="ASUS Vivobook 14 Flip TP3407 2-in-1 laptop">
+                <div class="laptop-info">
+                    <h2>ASUS Vivobook 14 Flip (TP3407)</h2>
+                    <p>
+                        A versatile 2-in-1 laptop built for productivity and creativity, with a 360° hinge and
+                        OLED touchscreen that supports stylus input.
+                    </p>
+                    <ul>
+                        <li>Intel® Core™ Ultra 7 256V processor with integrated Intel® Arc™ Graphics.</li>
+                        <li>16GB LPDDR5X memory and 512GB PCIe 4.0 NVMe SSD for responsive performance.</li>
+                        <li>14.0&quot; WUXGA OLED touchscreen with rich colors and stylus support.</li>
+                        <li>360° hinge for laptop, tablet, tent, and stand modes.</li>
+                        <li>Long-lasting 70Wh battery and modern connectivity including Thunderbolt™ 4.</li>
+                    </ul>
+                    <button class="buy-button" onclick="showPage('asus-vivobook-page')">Buy Now</button>
+                </div>
+            </article>
+
+            <article class="laptop-card">
+                <img src="./assest/UX5304MA-NQ040W-1200x1200.webp" alt="ASUS Zenbook S 13 OLED UX5304MA ultra-portable laptop">
+                <div class="laptop-info">
+                    <h2>ASUS Zenbook S 13 OLED UX5304MA</h2>
+                    <p>
+                        An ultra-portable premium laptop that combines a stunning 3K OLED display with strong
+                        performance in a thin, lightweight chassis.
+                    </p>
+                    <ul>
+                        <li>Intel® Core™ Ultra 7 155H processor for demanding productivity and creative tasks.</li>
+                        <li>16GB LPDDR5X memory with 1TB PCIe 4.0 SSD for fast storage and multitasking.</li>
+                        <li>13.3&quot; 3K (2880×1800) OLED display with 16:10 aspect ratio and vivid colors.</li>
+                        <li>Ultra-slim, lightweight design ideal for travel and mobile work.</li>
+                        <li>Modern connectivity with Thunderbolt™ 4, HDMI 2.1, and premium audio.</li>
+                    </ul>
+                    <button class="buy-button" onclick="showPage('asus-zenbook-page')">Buy Now</button>
+                </div>
+            </article>
+        </section>
+    </main>
+    </section>
+
+    <!-- Lenovo ThinkPad E14 Product Detail Page -->
+    <section class="page-section" id="lenovo-e14-page">
+        <div class="product-detail">
+            <div class="page">
+                <button class="back-button" onclick="showPage('home-page')">Back to Home</button>
+
+                <nav class="breadcrumbs">
+                    <a href="#" onclick="showPage('home-page')">Home</a>
+                    <span>/</span>
+                    <a href="#" onclick="showPage('home-page')">Products</a>
+                    <span>/</span>
+                    <span>Lenovo ThinkPad E14 Gen 7</span>
+                </nav>
+
+                <div class="product-header">
+                    <h1>Lenovo ThinkPad Edge E14 Gen 7</h1>
+                    <p class="subtitle">Intel® Core™ Ultra 7 255H, 16GB DDR5, 1TB SSD, Intel® Arc™ 140T, 14" WUXGA Business Laptop</p>
+                </div>
+
+                <section class="product-layout">
+                    <div class="product-media">
+                        <img id="i1" src="./assest/s-l1600 (6)-1200x1200.webp" alt="Lenovo ThinkPad Edge E14 Gen 7">
+                    </div>
+
+                    <div class="product-main">
+                        <div class="price">
+                            JOD 759.00
+                        </div>
+
+                        <section class="payment-options">
+                            <h2>Payment Options</h2>
+                            <ul>
+                                <li>Credit / Debit Card (online payment).</li>
+                                <li>Cash on delivery within available service areas.</li>
+                                <li>Bank transfer or direct deposit after order confirmation.</li>
+                            </ul>
+                        </section>
+
+                        <section class="purchase-controls">
+                            <label for="quantity-lenovo">Quantity</label>
+                            <input id="quantity-lenovo" type="number" min="1" value="1">
+                            <button class="primary-button" type="button">Add to cart</button>
+                        </section>
+
+                        <section class="features">
+                            <h2>Features & Details</h2>
+                            <ul>
+                                <li>Intel® Core™ Ultra 7 255H processor (up to 5.10 GHz) for responsive business performance.</li>
+                                <li>16GB DDR5-5600 RAM and 1TB M.2 PCIe NVMe SSD for fast boot times and large project storage.</li>
+                                <li>Intel® Arc™ 140T GPU with AI acceleration for graphics and AI-enhanced workflows.</li>
+                                <li>14.0" IPS WUXGA (1920×1200) anti-glare display with 300 nits brightness.</li>
+                                <li>Trusted ThinkPad durability with spill‑resistant keyboard and business‑grade security (TPM 2.0, fingerprint reader, webcam shutter).</li>
+                                <li>Comprehensive connectivity including USB-C, Thunderbolt™ 4, HDMI 2.1, USB-A, and Ethernet.</li>
+                            </ul>
+                        </section>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </section>
+
+    <!-- ASUS Vivobook 14 Flip Product Detail Page -->
+    <section class="page-section" id="asus-vivobook-page">
+        <div class="product-detail">
+            <div class="page">
+                <button class="back-button" onclick="showPage('home-page')">Back to Home</button>
+
+                <nav class="breadcrumbs">
+                    <a href="#" onclick="showPage('home-page')">Home</a>
+                    <span>/</span>
+                    <a href="#" onclick="showPage('home-page')">Products</a>
+                    <span>/</span>
+                    <span>ASUS Vivobook 14 Flip</span>
+                </nav>
+
+                <div class="product-header">
+                    <h1>ASUS Vivobook 14 Flip (TP3407)</h1>
+                    <p class="subtitle">Intel® Core™ Ultra 7 256V, 16GB LPDDR5X, 512GB PCIe 4.0 SSD, 14" WUXGA OLED Touch 2-in-1 Laptop</p>
+                </div>
+
+                <section class="product-layout">
+                    <div class="product-media">
+                        <img id="i1" src="./assest/TP3407SA-QL039W-1200x1200.webp" alt="ASUS Vivobook 14 Flip TP3407">
+                    </div>
+
+                    <div class="product-main">
+                        <div class="price">
+                            JOD 899.00
+                        </div>
+
+                        <section class="payment-options">
+                            <h2>Payment Options</h2>
+                            <ul>
+                                <li>Credit / Debit Card (online secure payment).</li>
+                                <li>Cash on delivery where available.</li>
+                                <li>Installment or financing through supported partners (if applicable).</li>
+                            </ul>
+                        </section>
+
+                        <section class="purchase-controls">
+                            <label for="quantity-vivobook">Quantity</label>
+                            <input id="quantity-vivobook" type="number" min="1" value="1">
+                            <button class="primary-button" type="button">Add to cart</button>
+                        </section>
+
+                        <section class="features">
+                            <h2>Features & Details</h2>
+                            <ul>
+                                <li>Intel® Core™ Ultra 7 Processor 256V with integrated Intel® Arc™ Graphics for powerful performance.</li>
+                                <li>16GB LPDDR5X RAM and 512GB M.2 PCIe 4.0 NVMe SSD for fast multitasking and storage.</li>
+                                <li>14.0" WUXGA OLED touchscreen with vivid colors and stylus support.</li>
+                                <li>360° hinge design for laptop, tablet, tent, and stand modes.</li>
+                                <li>70Wh battery for all‑day productivity and entertainment.</li>
+                                <li>Modern connectivity including USB-A, USB-C, Thunderbolt™ 4, HDMI 2.1, and audio jack.</li>
+                            </ul>
+                        </section>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </section>
+
+    <!-- ASUS Zenbook S 13 OLED Product Detail Page -->
+    <section class="page-section" id="asus-zenbook-page">
+        <div class="product-detail">
+            <div class="page">
+                <button class="back-button" onclick="showPage('home-page')">Back to Home</button>
+
+                <nav class="breadcrumbs">
+                    <a href="#" onclick="showPage('home-page')">Home</a>
+                    <span>/</span>
+                    <a href="#" onclick="showPage('home-page')">Products</a>
+                    <span>/</span>
+                    <span>ASUS Zenbook S 13</span>
+                </nav>
+
+                <div class="product-header">
+                    <h1>ASUS Zenbook S 13 OLED UX5304MA</h1>
+                    <p class="subtitle">Intel® Core™ Ultra 7 155H, 16GB LPDDR5X, 1TB PCIe 4.0 SSD, 13.3" 3K OLED Ultra‑Portable Laptop</p>
+                </div>
+
+                <section class="product-layout">
+                    <div class="product-media">
+                        <img id="i1" src="./assest/UX5304MA-NQ040W-1200x1200.webp" alt="ASUS Zenbook S 13 OLED UX5304MA">
+                    </div>
+
+                    <div class="product-main">
+                        <div class="price">
+                            JOD 999.00
+                        </div>
+
+                        <section class="payment-options">
+                            <h2>Payment Options</h2>
+                            <ul>
+                                <li>Credit / Debit Card (online checkout).</li>
+                                <li>Cash on delivery where supported.</li>
+                                <li>Bank transfer after order confirmation.</li>
+                            </ul>
+                        </section>
+
+                        <section class="purchase-controls">
+                            <label for="quantity-zenbook">Quantity</label>
+                            <input id="quantity-zenbook" type="number" min="1" value="1">
+                            <button class="primary-button" type="button">Add to cart</button>
+                        </section>
+
+                        <section class="features">
+                            <h2>Features & Details</h2>
+                            <ul>
+                                <li>13.3" 3K OLED (2880 × 1800) display with 16:10 aspect ratio and deep blacks.</li>
+                                <li>Intel® Core™ Ultra 7 155H processor for premium performance in a compact chassis.</li>
+                                <li>16GB LPDDR5X memory and 1TB PCIe 4.0 SSD for fast storage and smooth multitasking.</li>
+                                <li>Ultra‑slim and lightweight design (around 1.0 kg) for easy mobility.</li>
+                                <li>Modern connectivity with USB 3.2 Gen 2, dual Thunderbolt™ 4, HDMI 2.1, and audio jack.</li>
+                                <li>Harman Kardon‑tuned speakers and array microphone for an enhanced audio experience.</li>
+                            </ul>
+                        </section>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Page -->
+    <section class="page-section" id="cart-page">
+        <div class="product-detail">
+            <div class="page">
+                <button class="back-button" onclick="showPage('home-page')">Continue Shopping</button>
+
+                <div class="cart-header">
+                    <h1>Shopping Cart</h1>
+                    <div class="cart-summary">
+                        <span id="cart-item-count">0 items</span>
+                    </div>
+                </div>
+
+                <div class="cart-content">
+                    <div class="cart-items" id="cart-items">
+                        <!-- Cart items will be dynamically added here -->
+                        <div class="empty-cart">
+                            <div class="empty-cart-icon">🛒</div>
+                            <h3>Your cart is empty</h3>
+                            <p>Add some laptops to get started!</p>
+                            <button class="primary-button" onclick="showPage('home-page')">Browse Products</button>
+                        </div>
+                    </div>
+
+                    <div class="cart-sidebar" id="cart-sidebar" style="display: none;">
+                        <div class="cart-checkout">
+                            <h3>Order Summary</h3>
+                            <div class="checkout-details">
+                                <div class="checkout-row">
+                                    <span>Subtotal:</span>
+                                    <span id="cart-subtotal">JOD 0.00</span>
+                                </div>
+                                <div class="checkout-row">
+                                    <span>Shipping:</span>
+                                    <span id="cart-shipping">JOD 5.00</span>
+                                </div>
+                                <div class="checkout-row total-row">
+                                    <span><strong>Total:</strong></span>
+                                    <span id="cart-total"><strong>JOD 0.00</strong></span>
+                                </div>
+                            </div>
+                            <button class="checkout-button" onclick="proceedToCheckout()">Proceed to Checkout</button>
+                            <div class="payment-methods-cart">
+                                <p>We accept:</p>
+                                <div class="payment-icons">
+                                    <span class="payment-method">💳 Credit Card</span>
+                                    <span class="payment-method">💵 Cash on Delivery</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section footer-logo">
+                <img src="./assest/360_F_329934476_iwKvjEtgZizCg5poyPmkJXdDpuGevqOT.jpg" alt="Laptop Shop Logo">
+                <p>Your trusted destination for premium laptops and business computing solutions. Quality products, excellent service.</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Products</h3>
+                <ul class="footer-links">
+                    <li><a href="#" onclick="showPage('home-page')">Featured Laptops</a></li>
+                    <li><a href="#" onclick="showPage('lenovo-e14-page')">Lenovo ThinkPad E14</a></li>
+                    <li><a href="#" onclick="showPage('asus-vivobook-page')">ASUS Vivobook 14 Flip</a></li>
+                    <li><a href="#" onclick="showPage('asus-zenbook-page')">ASUS Zenbook S 13</a></li>
+                    <li><a href="#brands">All Brands</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#shipping">Shipping & Returns</a></li>
+                    <li><a href="#privacy">Privacy Policy</a></li>
+                    <li><a href="#terms">Terms & Conditions</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section" id="contact">
+                <h3>Contact Us</h3>
+                <div class="footer-contact">
+                    <p>
+                        <strong>Phone:</strong>
+                        <a href="tel:+962798661387">+962 7 9866 1387</a>
+                    </p>
+                    <p>
+                        <strong>Email:</strong>
+                        <a href="mailto:khazzam99hma11@gmail.com">khazzam99hma11@gmail.com</a>
+                    </p>
+                </div>
+                <div class="newsletter">
+                    <h4 style="font-size: 0.95rem; margin-bottom: 0.5rem; color: #f9fafb;">Newsletter</h4>
+                    <input type="email" placeholder="Enter your email" id="newsletter-email">
+                    <button type="button" onclick="subscribeNewsletter()">Subscribe</button>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h3>Payment Methods</h3>
+                <div class="payment-methods">
+                    <span class="payment-method">Credit Card</span>
+                    <span class="payment-method">Debit Card</span>
+                    <span class="payment-method">Cash on Delivery</span>
+                    <span class="payment-method">Bank Transfer</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 Laptop Shop. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
